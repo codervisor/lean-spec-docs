@@ -23,8 +23,8 @@ Want to see these tools in action? Check out the **[LeanSpec project itself](htt
 For the best learning experience, clone the LeanSpec repo locally and explore in visual mode:
 
 ```bash
-git clone https://github.com/codervisor/lean-spec.git
-cd lean-spec
+git clone https://github.com/codervisor/leanspec.git
+cd leanspec
 npx @leanspec/cli ui
 ```
 
@@ -37,11 +37,11 @@ Throughout this tutorial, we'll reference actual specs from the LeanSpec codebas
 
 LeanSpec provides five key tools for managing large projects:
 
-1. **`lean-spec board`** - Kanban view of project status
-2. **`lean-spec deps <spec>`** - Dependency analysis
-3. **`lean-spec stats`** - Project health metrics
-4. **`lean-spec list --tags <tags>`** - Filter by team/feature
-5. **`lean-spec search <query>`** - Semantic search across specs
+1. **`leanspec board`** - Kanban view of project status
+2. **`leanspec deps <spec>`** - Dependency analysis
+3. **`leanspec stats`** - Project health metrics
+4. **`leanspec list --tags <tags>`** - Filter by team/feature
+5. **`leanspec search <query>`** - Semantic search across specs
 
 Let's explore each one.
 
@@ -50,7 +50,7 @@ Let's explore each one.
 The board gives you instant visibility into what's happening across your entire project:
 
 ```bash
-lean-spec board
+leanspec board
 ```
 
 Shows all specs organized by status columns: **Planned** → **In Progress** → **Complete** → **Archived**
@@ -75,7 +75,7 @@ The board also shows project health metrics:
 Understand how specs relate before making changes:
 
 ```bash
-lean-spec deps <spec> --mode complete
+leanspec deps <spec> --mode complete
 ```
 
 Shows three types of relationships:
@@ -86,7 +86,7 @@ Shows three types of relationships:
 **Real example from LeanSpec:**
 
 ```bash
-lean-spec deps 114  # Example Projects Scaffold
+leanspec deps 114  # Example Projects Scaffold
 ```
 
 Shows:
@@ -98,7 +98,7 @@ Shows:
 Before refactoring, check the blast radius:
 
 ```bash
-lean-spec deps <spec> --mode impact
+leanspec deps <spec> --mode impact
 ```
 
 Shows:
@@ -115,7 +115,7 @@ Shows:
 Get health metrics for your entire project:
 
 ```bash
-lean-spec stats
+leanspec stats
 ```
 
 Shows:
@@ -139,13 +139,13 @@ Organize specs by team, feature area, or technology:
 
 ```bash
 # See all specs for a team
-lean-spec list --tags team-frontend
+leanspec list --tags team-frontend
 
 # See all specs for a feature area
-lean-spec list --tags documentation
+leanspec list --tags documentation
 
 # See all specs for a milestone
-lean-spec list --tags v0.3.0
+leanspec list --tags v0.3.0
 ```
 
 **Real LeanSpec tags:**
@@ -158,8 +158,8 @@ lean-spec list --tags v0.3.0
 Focus on critical work:
 
 ```bash
-lean-spec list --priority critical
-lean-spec list --priority high
+leanspec list --priority critical
+leanspec list --priority high
 ```
 
 ### By Status
@@ -167,9 +167,9 @@ lean-spec list --priority high
 Track work in specific states:
 
 ```bash
-lean-spec list --status planned      # Ready to start
-lean-spec list --status in-progress  # Currently active
-lean-spec list --status complete     # Shipped
+leanspec list --status planned      # Ready to start
+leanspec list --status in-progress  # Currently active
+leanspec list --status complete     # Shipped
 ```
 
 ## 5. Semantic Search
@@ -177,9 +177,9 @@ lean-spec list --status complete     # Shipped
 Find specs by content, not just name:
 
 ```bash
-lean-spec search "authentication"
-lean-spec search "performance optimization"
-lean-spec search "dependency graph"
+leanspec search "authentication"
+leanspec search "performance optimization"
+leanspec search "dependency graph"
 ```
 
 Search uses semantic matching—it understands context and finds relevant specs even without exact keywords.
@@ -231,10 +231,10 @@ Link specs when one blocks another:
 
 ```bash
 # Spec B depends on Spec A completing first
-lean-spec link B --depends-on A
+leanspec link B --depends-on A
 
 # Spec C depends on both A and B
-lean-spec link C --depends-on A,B
+leanspec link C --depends-on A,B
 ```
 
 ### Creating Soft References
@@ -243,7 +243,7 @@ Link related specs without blocking:
 
 ```bash
 # Specs that share context but don't block each other
-lean-spec link A --related B,C
+leanspec link A --related B,C
 ```
 
 **Key difference:** `depends_on` blocks work (hard dependency), `related` provides context (soft reference)
@@ -253,8 +253,8 @@ lean-spec link A --related B,C
 Clean up outdated relationships:
 
 ```bash
-lean-spec unlink A --depends-on B    # Remove dependency
-lean-spec unlink A --related C       # Remove soft reference
+leanspec unlink A --depends-on B    # Remove dependency
+leanspec unlink A --related C       # Remove soft reference
 ```
 
 ## Live Example: LeanSpec Web UI
@@ -291,34 +291,34 @@ Keep your specs healthy:
 ### Communication Patterns
 
 Use specs for async coordination:
-- Check `lean-spec deps` before starting work
-- Run `lean-spec board` in standups
-- Share `lean-spec stats` in sprint reviews
-- Use `lean-spec search` to find context before asking
+- Check `leanspec deps` before starting work
+- Run `leanspec board` in standups
+- Share `leanspec stats` in sprint reviews
+- Use `leanspec search` to find context before asking
 
 ## What You Learned
 
 You now know how to:
 
-✅ Use `lean-spec board` for project visibility  
-✅ Analyze dependencies with `lean-spec deps`  
-✅ Track health with `lean-spec stats`  
+✅ Use `leanspec board` for project visibility  
+✅ Analyze dependencies with `leanspec deps`  
+✅ Track health with `leanspec stats`  
 ✅ Filter specs by tags, priority, and status  
-✅ Search semantically with `lean-spec search`  
+✅ Search semantically with `leanspec search`  
 ✅ Organize specs with numbering and tagging conventions  
 ✅ Manage dependencies without creating bottlenecks  
 
 ## Next Steps
 
 **Apply to your project:**
-- Run `lean-spec board` in your next standup
+- Run `leanspec board` in your next standup
 - Set up a tagging convention in your README
 - Check dependencies before starting new work
-- Review `lean-spec stats` monthly for health checks
+- Review `leanspec stats` monthly for health checks
 
 **Explore advanced features:**
 - [Custom Fields](/docs/guide/usage/advanced-features/custom-fields) - Add project-specific metadata
 - [Templates](/docs/guide/usage/advanced-features/templates) - Standardize spec structure
 - [Validation](/docs/guide/usage/cli/validation) - Enforce quality standards
 
-**Need help?** Check [FAQ](/docs/faq) or [file an issue](https://github.com/codervisor/lean-spec/issues).
+**Need help?** Check [FAQ](/docs/faq) or [file an issue](https://github.com/codervisor/leanspec/issues).

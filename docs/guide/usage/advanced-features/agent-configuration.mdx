@@ -9,7 +9,7 @@ Configure AI coding agents to work effectively with LeanSpec through AGENTS.md i
 
 ## AGENTS.md Overview
 
-`AGENTS.md` serves as permanent instructions for AI coding agents in your repository. When you run `lean-spec init`, this file is created with LeanSpec guidance.
+`AGENTS.md` serves as permanent instructions for AI coding agents in your repository. When you run `leanspec init`, this file is created with LeanSpec guidance.
 
 **Purpose:**
 - Provide context about your project
@@ -35,16 +35,16 @@ Different AI tools expect different instruction file names. LeanSpec automatical
 
 ```bash
 # Default: creates CLAUDE.md symlink (most common use case)
-lean-spec init -y
+leanspec init -y
 
 # Create symlinks for specific tools
-lean-spec init -y --agent-tools claude,gemini
+leanspec init -y --agent-tools claude,gemini
 
 # Create symlinks for all supported tools
-lean-spec init -y --agent-tools all
+leanspec init -y --agent-tools all
 
 # Skip symlinks (legacy behavior)
-lean-spec init -y --agent-tools none
+leanspec init -y --agent-tools none
 ```
 
 **Note:** On Windows, copies are created instead of symlinks (requires admin privileges).
@@ -168,12 +168,12 @@ If you have LeanSpec MCP tools available, **ALWAYS use them**:
 
 If MCP tools are not available, use CLI commands:
 
-    lean-spec board              # Project overview
-    lean-spec list               # See all specs
-    lean-spec search "query"     # Find relevant specs
-    lean-spec create <name>      # Create new spec
-    lean-spec update <spec> --status <status>  # Update status
-    lean-spec deps <spec>        # Show dependencies
+    leanspec board              # Project overview
+    leanspec list               # See all specs
+    leanspec search "query"     # Find relevant specs
+    leanspec create <name>      # Create new spec
+    leanspec update <spec> --status <status>  # Update status
+    leanspec deps <spec>        # Show dependencies
 
 **Tip:** Check if you have LeanSpec MCP tools available before using CLI.
 
@@ -255,7 +255,7 @@ Use `tokens` tool to check spec size.
 Claude Code reads `CLAUDE.md` by default. LeanSpec automatically creates this symlink:
 
 ```bash
-# After lean-spec init
+# After leanspec init
 ls -la CLAUDE.md
 # CLAUDE.md -> AGENTS.md
 ```
@@ -267,7 +267,7 @@ ls -la CLAUDE.md
 Gemini CLI reads `GEMINI.md`. Create with:
 
 ```bash
-lean-spec init -y --agent-tools gemini
+leanspec init -y --agent-tools gemini
 ```
 
 ### GitHub Copilot
@@ -450,7 +450,7 @@ Ask your AI agent these questions to verify LeanSpec integration:
 ```
 Show me the project board.
 ```
-Expected: Agent uses MCP `board` tool (or `lean-spec board` CLI)
+Expected: Agent uses MCP `board` tool (or `leanspec board` CLI)
 
 **Test 2: Can it search specs?**
 ```
@@ -491,7 +491,7 @@ It's important to...
 ✅ **Good:**
 ```markdown
 1. Read README.md first
-2. Check existing specs with `lean-spec list`
+2. Check existing specs with `leanspec list`
 3. Follow LeanSpec principles (see AGENTS.md)
 ```
 

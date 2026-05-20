@@ -29,7 +29,7 @@ LeanSpec frontmatter字段的完整参考。
 **格式：** `YYYY-MM-DD`  
 **描述：** Spec创建的日期
 
-由 `lean-spec create` 自动填充。
+由 `leanspec create` 自动填充。
 
 ## 可选字段
 
@@ -54,7 +54,7 @@ tags: [api, security, mvp]
 **类型：** `array`  
 **描述：** 相关Spec（双向软引用）
 
-此处列出的Spec在 `lean-spec deps` 中双向显示。如果Spec A 有 `related: [B]`，A 和 B 都将显示关系。
+此处列出的Spec在 `leanspec deps` 中双向显示。如果Spec A 有 `related: [B]`，A 和 B 都将显示关系。
 
 **示例：**
 ```yaml
@@ -73,7 +73,7 @@ related: [042-mcp-error-handling, 037-docs-overhaul]
 **类型：** `array`  
 **描述：** 硬依赖（方向阻塞）
 
-在依赖完成之前Spec无法开始。在 `lean-spec deps` 中方向显示。
+在依赖完成之前Spec无法开始。在 `leanspec deps` 中方向显示。
 
 **示例：**
 ```yaml

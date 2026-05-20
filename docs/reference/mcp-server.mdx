@@ -58,7 +58,7 @@ Quick action templates for common workflows:
 The MCP server is included with LeanSpec. No additional installation is required.
 
 ```bash
-npm install -g lean-spec
+npm install -g @leanspec/cli
 ```
 
 ## Configuration
@@ -75,9 +75,9 @@ npm install -g lean-spec
 ```json
 {
   "github.copilot.chat.mcp.servers": {
-    "lean-spec": {
+    "leanspec": {
       "command": "npx",
-      "args": ["-y", "lean-spec", "mcp"],
+      "args": ["-y", "@leanspec/mcp"],
       "cwd": "${workspaceFolder}"
     }
   }
@@ -102,16 +102,16 @@ Using `npx` ensures you're always using the latest version and works without glo
 ```json
 {
   "mcpServers": {
-    "lean-spec": {
+    "leanspec": {
       "command": "npx",
-      "args": ["-y", "lean-spec", "mcp"],
-      "cwd": "/path/to/your/lean-spec/project"
+      "args": ["-y", "@leanspec/mcp"],
+      "cwd": "/path/to/your/leanspec/project"
     }
   }
 }
 ```
 
-Replace `/path/to/your/lean-spec/project` with the absolute path to your LeanSpec project directory.
+Replace `/path/to/your/leanspec/project` with the absolute path to your LeanSpec project directory.
 
 ### Multiple Projects
 
@@ -120,14 +120,14 @@ You can configure multiple LeanSpec projects:
 ```json
 {
   "mcpServers": {
-    "lean-spec-projectA": {
+    "leanspec-projectA": {
       "command": "npx",
-      "args": ["-y", "lean-spec", "mcp"],
+      "args": ["-y", "@leanspec/mcp"],
       "cwd": "/path/to/projectA"
     },
-    "lean-spec-projectB": {
+    "leanspec-projectB": {
       "command": "npx",
-      "args": ["-y", "lean-spec", "mcp"],
+      "args": ["-y", "@leanspec/mcp"],
       "cwd": "/path/to/projectB"
     }
   }
@@ -136,15 +136,15 @@ You can configure multiple LeanSpec projects:
 
 ### Alternative: Using Global Installation
 
-If you have LeanSpec installed globally (`npm install -g lean-spec`), you can use:
+If you have LeanSpec installed globally (`npm install -g @leanspec/cli`), you can use:
 
 ```json
 {
   "mcpServers": {
-    "lean-spec": {
-      "command": "lean-spec",
+    "leanspec": {
+      "command": "leanspec",
       "args": ["mcp"],
-      "cwd": "/path/to/your/lean-spec/project"
+      "cwd": "/path/to/your/leanspec/project"
     }
   }
 }
@@ -153,7 +153,7 @@ If you have LeanSpec installed globally (`npm install -g lean-spec`), you can us
 ### Other MCP Clients
 
 For other MCP-compatible clients, configure them to run:
-- **Command**: `npx -y lean-spec mcp` (recommended) or `lean-spec mcp` (if globally installed)
+- **Command**: `npx -y @leanspec/mcp` (recommended) or `leanspec mcp` (if globally installed)
 - **Working Directory**: Your LeanSpec project root
 - **Transport**: stdio
 
@@ -291,14 +291,14 @@ This helps you make smart decisions about what to load into context, avoiding co
 
 - Verify the `cwd` path in your configuration points to a valid LeanSpec project (has `.lean-spec/config.json`)
 - If using `npx`, ensure you have internet access for the first run
-- If using global installation, check that `lean-spec` is in your PATH
-- Try running `npx -y lean-spec mcp` or `lean-spec mcp` directly from your project directory
+- If using global installation, check that `leanspec` is in your PATH
+- Try running `npx -y @leanspec/mcp` or `leanspec mcp` directly from your project directory
 
 ### Tools not appearing
 
 - Restart your MCP client after configuration changes
 - Check client logs for connection errors
-- Verify the LeanSpec project is properly initialized (`lean-spec init`)
+- Verify the LeanSpec project is properly initialized (`leanspec init`)
 
 ### Permission errors
 
@@ -312,16 +312,16 @@ This helps you make smart decisions about what to load into context, avoiding co
 You can test the MCP server using the [MCP Inspector](https://github.com/modelcontextprotocol/inspector):
 
 ```bash
-npx @modelcontextprotocol/inspector npx -y lean-spec mcp
+npx @modelcontextprotocol/inspector npx -y @leanspec/mcp
 ```
 
 Or test directly from your project:
 
 ```bash
-cd /path/to/your/lean-spec/project
-npx -y lean-spec mcp
+cd /path/to/your/leanspec/project
+npx -y @leanspec/mcp
 # or if installed globally:
-lean-spec mcp
+leanspec mcp
 ```
 
 ## Security Considerations

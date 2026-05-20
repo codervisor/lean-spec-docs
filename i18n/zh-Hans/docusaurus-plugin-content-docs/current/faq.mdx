@@ -23,10 +23,10 @@ LeanSpec 是一个为 AI 辅助开发优化的轻量级 Spec 框架。它是一�
 **5 分钟设置：**
 
 ```bash
-npm install -g lean-spec
+npm install -g @leanspec/cli
 cd your-project
-lean-spec init
-lean-spec create my-first-spec
+leanspec init
+leanspec create my-first-spec
 ```
 
 无需配置文件，无需数据库，无需服务器。适用于任何编辑器和任何 AI 工具。
@@ -37,23 +37,23 @@ lean-spec create my-first-spec
 
 **方式 1：尝试教程项目（推荐新手使用）**
 ```bash
-npx lean-spec init --example dark-theme
+npx -p @leanspec/cli leanspec init --example dark-theme
 cd dark-theme && npm install && npm start
 ```
 
 **方式 2：添加到现有项目**
 ```bash
-npm install -g lean-spec
+npm install -g @leanspec/cli
 cd your-project
-lean-spec init
-lean-spec create my-first-feature
+leanspec init
+leanspec create my-first-feature
 ```
 
 **设置完成后：**
-1. 运行 `lean-spec board` 查看看板视图
+1. 运行 `leanspec board` 查看看板视图
 2. 编辑您的 Spec 文件 `specs/001-my-first-feature/README.md`
-3. 开始编码时运行 `lean-spec update 001 --status in-progress`
-4. 完成后运行 `lean-spec update 001 --status complete`
+3. 开始编码时运行 `leanspec update 001 --status in-progress`
+4. 完成后运行 `leanspec update 001 --status complete`
 
 **下一步：**
 - 📖 [使用 AI 创建第一个 Spec](/zh-Hans/docs/tutorials/first-spec-with-ai)（10 分钟教程）
@@ -213,10 +213,10 @@ Claude Code 现在将使用 MCP 访问您的 Spec，具有语义搜索、依赖�
 AI 代理需要明确的指令。在项目根目录创建 `AGENTS.md`：
 
 ```bash
-lean-spec init  # 自动创建 AGENTS.md
+leanspec init  # 自动创建 AGENTS.md
 ```
 
-或从这里复制：[AGENTS.md 模板](https://github.com/codervisor/lean-spec/blob/main/AGENTS.md)
+或从这里复制：[AGENTS.md 模板](https://github.com/codervisor/leanspec/blob/main/AGENTS.md)
 
 **2. AGENTS.md 不在上下文中**
 
@@ -266,19 +266,19 @@ AI 工具有不同的方式加载项目文件：
 
 **场景 1：升级到最新配置（最安全）**
 ```bash
-lean-spec init -y
+leanspec init -y
 ```
 这会将您现有的配置与最新默认值合并。所有 Spec 和 AGENTS.md 都会保留。
 
 **场景 2：重置配置但保留 Spec**
 ```bash
-lean-spec init -f
+leanspec init -f
 ```
 这会重置 `.lean-spec/` 配置，但保持您的 `specs/` 目录完好无损。
 
 **场景 3：交互式选择**
 ```bash
-lean-spec init
+leanspec init
 ```
 当 LeanSpec 已经初始化时，您会看到以下选项：
 - **升级配置**（推荐）- 更新配置，保留所有内容
@@ -301,7 +301,7 @@ lean-spec init
 **启动 Web UI：**
 
 ```bash
-lean-spec ui
+leanspec ui
 ```
 
 这会在 `http://localhost:3000` 打开浏览器，包含：
@@ -317,9 +317,9 @@ npx @leanspec/ui
 
 **选项：**
 ```bash
-lean-spec ui --port 3100    # 自定义端口
-lean-spec ui --no-open      # 不自动打开浏览器
-lean-spec ui --specs ./path # 自定义 Spec 目录
+leanspec ui --port 3100    # 自定义端口
+leanspec ui --no-open      # 不自动打开浏览器
+leanspec ui --specs ./path # 自定义 Spec 目录
 ```
 
 📖 [可视化模式指南 →](/zh-Hans/docs/guide/visual-mode)
@@ -330,37 +330,37 @@ lean-spec ui --specs ./path # 自定义 Spec 目录
 
 **1. 为每个功能创建 Spec：**
 ```bash
-lean-spec create user-auth --tags auth,api --priority high
-lean-spec create payment-flow --tags payments,api --priority high
-lean-spec create dashboard --tags frontend,ui --priority medium
+leanspec create user-auth --tags auth,api --priority high
+leanspec create payment-flow --tags payments,api --priority high
+leanspec create dashboard --tags frontend,ui --priority medium
 ```
 
 **2. 跟踪关系：**
 ```bash
 # Dashboard 依赖于 auth 完成
-lean-spec link dashboard --depends-on user-auth
+leanspec link dashboard --depends-on user-auth
 
 # Payment 和 auth 相关但独立
-lean-spec link payment-flow --related user-auth
+leanspec link payment-flow --related user-auth
 ```
 
 **3. 可视化进度：**
 ```bash
-lean-spec board          # 看板视图
-lean-spec stats          # 项目指标
-lean-spec deps dashboard # 查看什么阻塞了 dashboard
+leanspec board          # 看板视图
+leanspec stats          # 项目指标
+leanspec deps dashboard # 查看什么阻塞了 dashboard
 ```
 
 **4. 按状态或标签筛选：**
 ```bash
-lean-spec list --status in-progress    # 正在进行什么？
-lean-spec list --tag api               # 所有 API 相关的 Spec
-lean-spec list --assignee @alice       # Alice 的工作
+leanspec list --status in-progress    # 正在进行什么？
+leanspec list --tag api               # 所有 API 相关的 Spec
+leanspec list --assignee @alice       # Alice 的工作
 ```
 
 **5. 使用 UI 提高团队可见性：**
 ```bash
-lean-spec ui
+leanspec ui
 # 在团队会议中分享 http://localhost:3000
 ```
 
@@ -389,12 +389,12 @@ git commit -m "fix: handle null user in auth flow (spec-042)"
 
 创建后续 Spec：
 ```bash
-lean-spec create auth-token-refresh-fix --tags auth,bugfix --priority high
+leanspec create auth-token-refresh-fix --tags auth,bugfix --priority high
 ```
 
 链接到原始 Spec：
 ```bash
-lean-spec link auth-token-refresh-fix --related user-auth
+leanspec link auth-token-refresh-fix --related user-auth
 ```
 
 在新 Spec 中记录：
@@ -406,7 +406,7 @@ lean-spec link auth-token-refresh-fix --related user-auth
 
 如果 Bug 揭示了遗漏的需求：
 ```bash
-lean-spec open user-auth
+leanspec open user-auth
 # 添加"经验教训"部分记录问题
 # 用修正后的方法更新相关部分
 ```
@@ -431,17 +431,17 @@ lean-spec open user-auth
 **修复：**
 ```bash
 git checkout HEAD -- specs/042-my-spec/  # 从 git 恢复
-lean-spec validate                        # 检查问题
+leanspec validate                        # 检查问题
 ```
 
-**预防：** 将Spec控制在 2,000 Token 以内（3,500 Token警告，5,000 Token硬限制），并在编辑前运行 `lean-spec tokens <spec>` 检查。
+**预防：** 将Spec控制在 2,000 Token 以内（3,500 Token警告，5,000 Token硬限制），并在编辑前运行 `leanspec tokens <spec>` 检查。
 
-### `lean-spec update` 说"找不到Spec"
+### `leanspec update` 说"找不到Spec"
 
 **调试：**
 ```bash
-lean-spec list          # 查看所有活动Spec
-lean-spec list --all    # 包括已归档
+leanspec list          # 查看所有活动Spec
+leanspec list --all    # 包括已归档
 ```
 
 **常见原因：**
@@ -458,14 +458,14 @@ lean-spec list --all    # 包括已归档
 
 **修复：**
 ```bash
-lean-spec validate      # 查看确切的错误
+leanspec validate      # 查看确切的错误
 ```
 
 **始终使用 CLI 命令**更新元数据：
 ```bash
-lean-spec update 042 --status in-progress
-lean-spec update 042 --priority high
-lean-spec update 042 --tags api,backend
+leanspec update 042 --status in-progress
+leanspec update 042 --priority high
+leanspec update 042 --tags api,backend
 ```
 
 ### 如何恢复已删除的Spec？
@@ -481,20 +481,20 @@ git checkout <commit> -- specs/042-my-spec/
 
 ```bash
 mv archived/042-my-spec specs/
-lean-spec update 042 --status in-progress
+leanspec update 042 --status in-progress
 ```
 
 ### CLI 命令不工作
 
 **检查安装：**
 ```bash
-which lean-spec
-lean-spec --version
+which leanspec
+leanspec --version
 ```
 
 **如果需要，重新安装：**
 ```bash
-npm install -g lean-spec
+npm install -g @leanspec/cli
 ```
 
 **验证您在 git 仓库中：**
@@ -506,12 +506,12 @@ git rev-parse --git-dir
 
 ### 如何报告错误或请求功能？
 
-- **错误：** [GitHub Issues](https://github.com/codervisor/lean-spec/issues)
-- **功能：** [GitHub Discussions](https://github.com/codervisor/lean-spec/discussions)
+- **错误：** [GitHub Issues](https://github.com/codervisor/leanspec/issues)
+- **功能：** [GitHub Discussions](https://github.com/codervisor/leanspec/discussions)
 
 ### 我可以贡献吗？
 
-可以！请参见 [CONTRIBUTING.md](https://github.com/codervisor/lean-spec/blob/main/CONTRIBUTING.md)。
+可以！请参见 [CONTRIBUTING.md](https://github.com/codervisor/leanspec/blob/main/CONTRIBUTING.md)。
 
 **常见贡献：**
 - 文档改进
@@ -522,8 +522,8 @@ git rev-parse --git-dir
 ### 我可以在哪里获得帮助？
 
 - **文档：** [完整指南](/zh-Hans/docs/guide/)
-- **讨论：** [GitHub Discussions](https://github.com/codervisor/lean-spec/discussions)
-- **问题：** [错误跟踪器](https://github.com/codervisor/lean-spec/issues)
+- **讨论：** [GitHub Discussions](https://github.com/codervisor/leanspec/discussions)
+- **问题：** [错误跟踪器](https://github.com/codervisor/leanspec/issues)
 - **Twitter/X：** [@MarvinZhang89](https://x.com/MarvinZhang89)
 
 ### 许可证是什么？
@@ -532,4 +532,4 @@ MIT 许可证 - 可免费用于商业和个人用途。
 
 ---
 
-**更多问题？** 查看[完整文档](/zh-Hans/docs/guide/)或在 [GitHub Discussions](https://github.com/codervisor/lean-spec/discussions) 中提问。
+**更多问题？** 查看[完整文档](/zh-Hans/docs/guide/)或在 [GitHub Discussions](https://github.com/codervisor/leanspec/discussions) 中提问。

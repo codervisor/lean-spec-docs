@@ -34,14 +34,14 @@ Every English `.mdx` file needs a Chinese translation in `i18n/zh-Hans/docusauru
 Never translate these terms - they are technical concepts with established English usage:
 
 - **Core terms**: Spec, LeanSpec, CLI, Token, README, frontmatter, MCP
-- **Commands**: `lean-spec create`, `lean-spec update`, `lean-spec board`, etc.
+- **Commands**: `leanspec create`, `leanspec update`, `leanspec board`, etc.
 - **Status values**: `planned`, `in-progress`, `complete`, `archived`
 - **File types**: `.md`, `.mdx`, `.json`, `.yaml`
 - **Technical terms**: SDD (Spec-Driven Development), API, JWT, URL, JSON
 
 **Examples:**
 ```markdown
-✅ "使用 `lean-spec create` 创建新 Spec"
+✅ "使用 `leanspec create` 创建新 Spec"
 ❌ "使用 `精益规范创建` 创建新规格说明"
 
 ✅ "Spec 文件使用 Markdown 格式"
@@ -164,8 +164,8 @@ Balance readability with precision:
 ✅ "LeanSpec 是一种轻量级的规格驱动开发 (SDD) 方法论"
 ❌ "LeanSpec 是一个轻量级规范驱动的开发方法"
 
-✅ "使用 `lean-spec board` 查看 Spec 看板"
-❌ "使用 `lean-spec board` 查看规格说明看板"
+✅ "使用 `leanspec board` 查看 Spec 看板"
+❌ "使用 `leanspec board` 查看规格说明看板"
 ```
 
 **Technical Explanations:**
@@ -183,7 +183,7 @@ Balance readability with precision:
 Before committing Chinese translations, verify:
 
 - [ ] All "Spec" references use "Spec" (not "规格" or "规范")
-- [ ] All commands remain in English (e.g., `lean-spec create`)
+- [ ] All commands remain in English (e.g., `leanspec create`)
 - [ ] Technical terms have English references on first use
 - [ ] Chinese text reads naturally (not word-by-word translation)
 - [ ] Full-width punctuation used consistently
