@@ -24,7 +24,7 @@ import TabItem from '@theme/TabItem';
 使用预配置的仪表板项目快速上手：
 
 ```bash
-npx lean-spec init --example dashboard-widgets
+npx -p @leanspec/cli leanspec init --example dashboard-widgets
 cd dashboard-widgets
 npm install
 npm run dev
@@ -145,7 +145,7 @@ specs/
 
 列出所有Spec：
 ```bash
-lean-spec list
+leanspec list
 ```
 
 输出：
@@ -163,7 +163,7 @@ lean-spec list
 
 使用看板视图查看工作流状态：
 ```bash
-lean-spec board
+leanspec board
 ```
 
 显示看板列：已规划 → 进行中 → 已完成
@@ -174,7 +174,7 @@ lean-spec board
 
 按标签搜索：
 ```bash
-lean-spec list --tags contacts
+leanspec list --tags contacts
 ```
 
 或询问您的 AI：
@@ -186,7 +186,7 @@ AI 运行搜索并向您显示带有上下文的结果。
 
 按关键字搜索：
 ```bash
-lean-spec search "validation"
+leanspec search "validation"
 ```
 
 在所有内容中查找提到验证的Spec。非常适合避免重复工作。
@@ -205,7 +205,7 @@ AI 实施联系人列表。在审查时，您开始另一个：
 
 随时检查状态：
 ```bash
-lean-spec list --status in-progress
+leanspec list --status in-progress
 ```
 
 显示：
@@ -226,7 +226,7 @@ lean-spec list --status in-progress
 
 或手动：
 ```bash
-lean-spec link 023 --depends-on 022
+leanspec link 023 --depends-on 022
 ```
 
 现在查看Spec 023：
@@ -244,7 +244,7 @@ AI 知道在实施 023 之前检查Spec 022。它不会在联系人创建完成�
 
 **查看依赖关系：**
 ```bash
-lean-spec deps 023
+leanspec deps 023
 ```
 
 显示：
@@ -257,14 +257,14 @@ lean-spec deps 023
 
 完成每个功能后：
 ```bash
-lean-spec update 021 --status complete
-lean-spec update 022 --status complete
-lean-spec update 023 --status complete
+leanspec update 021 --status complete
+leanspec update 022 --status complete
+leanspec update 023 --status complete
 ```
 
 检查项目健康状况：
 ```bash
-lean-spec stats
+leanspec stats
 ```
 
 输出：
@@ -295,7 +295,7 @@ lean-spec stats
 - 状态埋在 git 提交中
 
 **有了 LeanSpec：**
-- 单一事实来源（`lean-spec list`）
+- 单一事实来源（`leanspec list`）
 - 依赖关系跟踪防止排序错误
 - 搜索立即找到相关工作
 - 内置状态跟踪
@@ -305,15 +305,15 @@ CLI 命令 + AI 集成为您提供项目可见性，无需离开编辑器。
 ## 关键技术
 
 **发现：**
-- `lean-spec list` - 查看所有内容
-- `lean-spec board` - 可视化工作流
-- `lean-spec search` - 按关键字查找
-- `lean-spec list --tags <tag>` - 按类别过滤
+- `leanspec list` - 查看所有内容
+- `leanspec board` - 可视化工作流
+- `leanspec search` - 按关键字查找
+- `leanspec list --tags <tag>` - 按类别过滤
 
 **管理：**
-- `lean-spec deps` - 显示依赖关系
-- `lean-spec link --depends-on` - 记录阻塞工作
-- `lean-spec stats` - 项目健康检查
+- `leanspec deps` - 显示依赖关系
+- `leanspec link --depends-on` - 记录阻塞工作
+- `leanspec stats` - 项目健康检查
 - 多个Spec `in-progress` 可以，如果独立
 
 **AI 集成：**
@@ -326,7 +326,7 @@ CLI 命令 + AI 集成为您提供项目可见性，无需离开编辑器。
 在您的项目中练习：
 - 创建 2-3 个相关Spec
 - 按功能区域标记它们
-- 尝试 `lean-spec list`、`board`、`search`
+- 尝试 `leanspec list`、`board`、`search`
 - 记录一个依赖关系
 
 **了解更多：**
@@ -334,4 +334,4 @@ CLI 命令 + AI 集成为您提供项目可见性，无需离开编辑器。
 - [查找Spec](/docs/guide/usage/cli/finding-specs) - 高级搜索模式
 - [项目管理](/docs/guide/usage/cli/project-management) - 看板、统计、依赖关系
 
-**有问题？** 查看 [FAQ](/docs/faq) 或[询问社区](https://github.com/codervisor/lean-spec/discussions)。
+**有问题？** 查看 [FAQ](/docs/faq) 或[询问社区](https://github.com/codervisor/leanspec/discussions)。

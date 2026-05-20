@@ -18,19 +18,19 @@ LeanSpec 将敏捷原则引入 SDD（Spec 驱动开发）——小而聚焦的�
 
 ```bash
 # 尝试教程项目
-npx lean-spec init --example dark-theme
+npx -p @leanspec/cli leanspec init --example dark-theme
 cd dark-theme && npm install && npm start
 
 # 或添加到现有项目
-npm install -g lean-spec && lean-spec init
+npm install -g @leanspec/cli && leanspec init
 ```
 
 **可视化你的项目：**
 
 ```bash
-lean-spec board    # 看板视图
-lean-spec stats    # 项目指标
-lean-spec ui       # Web UI 在 localhost:3000
+leanspec board    # 看板视图
+leanspec stats    # 项目指标
+leanspec ui       # Web UI 在 localhost:3000
 ```
 
 **下一步：** [使用 AI 创建第一个 Spec](/zh-Hans/docs/tutorials/first-spec-with-ai)（10 分钟教程）
@@ -49,11 +49,11 @@ lean-spec ui       # Web UI 在 localhost:3000
 
 | 功能 | 描述 |
 |------|------|
-| **📊 看板** | \`lean-spec board\` - 可视化项目跟踪 |
-| **🔍 智能搜索** | \`lean-spec search\` - 按内容或元数据查找 Spec |
+| **📊 看板** | \`leanspec board\` - 可视化项目跟踪 |
+| **🔍 智能搜索** | \`leanspec search\` - 按内容或元数据查找 Spec |
 | **🔗 依赖关系** | 使用 \`depends_on\` 和 \`related\` 跟踪 Spec 关系 |
-| **🎨 Web UI** | \`lean-spec ui\` - 基于浏览器的仪表板 |
-| **📈 项目统计** | \`lean-spec stats\` - 健康指标和瓶颈检测 |
+| **🎨 Web UI** | \`leanspec ui\` - 基于浏览器的仪表板 |
+| **📈 项目统计** | \`leanspec stats\` - 健康指标和瓶颈检测 |
 | **🤖 AI 原生** | MCP 服务器 + CLI 用于 AI 助手 |
 
 ## AI 集成
@@ -63,7 +63,7 @@ lean-spec ui       # Web UI 在 localhost:3000
 ```json
 {
   "mcpServers": {
-    "lean-spec": { "command": "npx", "args": ["@leanspec/mcp"] }
+    "leanspec": { "command": "npx", "args": ["@leanspec/mcp"] }
   }
 }
 ```
@@ -116,7 +116,7 @@ tags: [api, auth]
 
 ## 社区
 
-💬 [讨论区](https://github.com/codervisor/lean-spec/discussions) · 🐛 [问题反馈](https://github.com/codervisor/lean-spec/issues) · 🤝 [贡献指南](https://github.com/codervisor/lean-spec/blob/main/CONTRIBUTING.md)
+💬 [讨论区](https://github.com/codervisor/leanspec/discussions) · 🐛 [问题反馈](https://github.com/codervisor/leanspec/issues) · 🤝 [贡献指南](https://github.com/codervisor/leanspec/blob/main/CONTRIBUTING.md)
 
 ## 下一步
 

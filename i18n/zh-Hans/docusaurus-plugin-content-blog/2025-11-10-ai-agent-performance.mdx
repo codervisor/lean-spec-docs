@@ -154,7 +154,7 @@ specs/dashboard/TESTING.md         (180 行 - 测试)
 - 具有 15+ 命令的功能齐全的 CLI
 - 用于 Cursor，GitHub Copilot 集成的 MCP 服务器
 - 带有综合指南的文档网站
-- 编写并实现了 [60 多个规范](https://github.com/codervisor/lean-spec/tree/main/specs)，使用 AI 代理
+- 编写并实现了 [60 多个规范](https://github.com/codervisor/leanspec/tree/main/specs)，使用 AI 代理
 
 **然后我们违反了自己的原则**：一些规范增长到 1,166 行。我们遇到了我们正在解决的确切问题：
 - AI 代理在编辑期间开始破坏规范
@@ -212,21 +212,21 @@ CLI 命令帮助你检测和修复上下文问题：
 
 ```bash
 # 安装
-npm install -g lean-spec
+npm install -g @leanspec/cli
 
 # 在你的项目中初始化
 cd your-project
-lean-spec init
+leanspec init
 
 # 检测问题
-lean-spec validate              # 检查问题
-lean-spec complexity <spec>     # 分析大小/结构
+leanspec validate              # 检查问题
+leanspec complexity <spec>     # 分析大小/结构
 
 # 修复问题
-lean-spec split <spec>          # 引导式拆分工作流
+leanspec split <spec>          # 引导式拆分工作流
 
 # 跟踪进度
-lean-spec board                 # 所有规范的看板视图
+leanspec board                 # 所有规范的看板视图
 ```
 
 ### 从简单开始，根据需要增长
@@ -242,10 +242,10 @@ lean-spec board                 # 所有规范的看板视图
 ### 今天就试试
 
 ```bash
-npm install -g lean-spec
+npm install -g @leanspec/cli
 cd your-project
-lean-spec init
-lean-spec create user-authentication
+leanspec init
+leanspec create user-authentication
 ```
 
 你的 AI 编码助手会感谢你。
@@ -269,7 +269,7 @@ LeanSpec 是一种用于人类-AI 协作的软件规范上下文工程方法论�
 ---
 
 **了解更多**：
-- GitHub: [github.com/codervisor/lean-spec](https://github.com/codervisor/lean-spec)
+- GitHub: [github.com/codervisor/leanspec](https://github.com/codervisor/leanspec)
 - 文档: [lean-spec.dev](https://lean-spec.dev)
 - 研究: [上下文工程指南](/zh-Hans/docs/advanced/context-engineering)
 

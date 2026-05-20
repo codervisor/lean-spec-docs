@@ -17,7 +17,7 @@ Get instant visibility into your project's health with board and stats commands.
 Visual kanban view of your specs:
 
 ```bash
-lean-spec board
+leanspec board
 ```
 
 Shows specs organized by status columns:
@@ -39,13 +39,13 @@ Filter the board view:
 
 ```bash
 # Show only high priority specs
-lean-spec board --priority high
+leanspec board --priority high
 
 # Show specs with specific tag
-lean-spec board --tag feature
+leanspec board --tag feature
 
 # Combine filters
-lean-spec board --priority high --tag api
+leanspec board --priority high --tag api
 ```
 
 ### Stats Command
@@ -53,7 +53,7 @@ lean-spec board --priority high --tag api
 Quick project metrics:
 
 ```bash
-lean-spec stats
+leanspec stats
 ```
 
 Shows:
@@ -68,7 +68,7 @@ Shows:
 Get detailed analytics:
 
 ```bash
-lean-spec stats --full
+leanspec stats --full
 ```
 
 Provides comprehensive project insights:
@@ -111,37 +111,37 @@ Provides comprehensive project insights:
 **Daily Standup:**
 ```bash
 # Quick project overview
-lean-spec board
+leanspec board
 
 # See what's in progress
-lean-spec board --status in-progress
+leanspec board --status in-progress
 
 # Check high priority items
-lean-spec board --priority high
+leanspec board --priority high
 ```
 
 **Sprint Planning:**
 ```bash
 # Review project health
-lean-spec stats --full
+leanspec stats --full
 
 # See what's ready to start
-lean-spec board --status planned
+leanspec board --status planned
 
 # Check capacity
-lean-spec stats
+leanspec stats
 ```
 
 **Weekly Review:**
 ```bash
 # Overall project metrics
-lean-spec stats --full
+leanspec stats --full
 
 # Review completed work
-lean-spec board --status complete
+leanspec board --status complete
 
 # Identify bottlenecks
-lean-spec board --status in-progress
+leanspec board --status in-progress
 ```
 
 ### Project Health Indicators
@@ -152,7 +152,7 @@ The board and stats commands help identify:
 - Too many in-progress specs (focus issues)
 - Old specs without updates (stale work)
 - High percentage of planned specs (execution gap)
-- Specs with unmet dependencies (check with `lean-spec deps`)
+- Specs with unmet dependencies (check with `leanspec deps`)
 
 **✅ Healthy Signals:**
 - Steady completion rate
@@ -184,18 +184,18 @@ Use `related` for informational connections:
 
 ```bash
 # Link spec 042 to 043 and 044
-lean-spec link 042 --related 043,044
+leanspec link 042 --related 043,044
 ```
 
 Both sides see the relationship:
 
 ```bash
-$ lean-spec deps 042
+$ leanspec deps 042
 Related Specs:
   ⟷ 043-feature-launch [in-progress]
   ⟷ 044-api-update [planned]
 
-$ lean-spec deps 043
+$ leanspec deps 043
 Related Specs:
   ⟷ 042-error-handling [complete]  # Automatically shown!
 ```
@@ -211,17 +211,17 @@ Use `depends_on` for hard dependencies:
 
 ```bash
 # Spec A depends on Spec B
-lean-spec link spec-a --depends-on spec-b
+leanspec link spec-a --depends-on spec-b
 ```
 
 Shows differently from each side:
 
 ```bash
-$ lean-spec deps spec-a
+$ leanspec deps spec-a
 Depends On:
   → spec-b [in-progress]  # A depends on B
 
-$ lean-spec deps spec-b
+$ leanspec deps spec-b
 Required By:
   ← spec-a [planned]  # B is required by A
 ```
@@ -236,7 +236,7 @@ Required By:
 View all relationships for a spec:
 
 ```bash
-lean-spec deps <spec>
+leanspec deps <spec>
 ```
 
 Shows:
@@ -270,10 +270,10 @@ Most relationships are informational, not blocking:
 
 ```bash
 # ✅ Good - Related specs for context
-lean-spec link feature-a --related feature-b
+leanspec link feature-a --related feature-b
 
 # ❌ Overuse - Not a true blocking dependency
-lean-spec link feature-a --depends-on documentation-spec
+leanspec link feature-a --depends-on documentation-spec
 ```
 
 **2. Reserve `depends_on` for True Blockers**
@@ -282,18 +282,18 @@ Only use when work truly cannot start:
 
 ```bash
 # ✅ Good - API must exist before integration
-lean-spec link integration --depends-on api-implementation
+leanspec link integration --depends-on api-implementation
 
 # ❌ Bad - These can be done in parallel
-lean-spec link feature --depends-on docs-update
+leanspec link feature --depends-on docs-update
 ```
 
 **3. Avoid Circular Dependencies**
 
 ```bash
 # ❌ Bad - Circular dependency
-lean-spec link spec-a --depends-on spec-b
-lean-spec link spec-b --depends-on spec-a
+leanspec link spec-a --depends-on spec-b
+leanspec link spec-b --depends-on spec-a
 ```
 
 LeanSpec will warn about circular dependencies.
@@ -304,7 +304,7 @@ LeanSpec will warn about circular dependencies.
 
 ```bash
 # ✅ Good - Link from A to B
-lean-spec link spec-a --related spec-b
+leanspec link spec-a --related spec-b
 
 # Spec B automatically shows relationship to A
 ```
@@ -316,7 +316,7 @@ lean-spec link spec-a --related spec-b
 Check dependencies:
 
 ```bash
-lean-spec deps <spec>
+leanspec deps <spec>
 ```
 
 Ensure all `depends_on` specs are complete before starting.
@@ -327,10 +327,10 @@ Map relationships:
 
 ```bash
 # View related work
-lean-spec deps feature-spec
+leanspec deps feature-spec
 
 # Check what's blocked
-lean-spec board --status planned
+leanspec board --status planned
 ```
 
 **Identifying Bottlenecks:**
@@ -339,7 +339,7 @@ Find specs blocking others:
 
 ```bash
 # Check what depends on this
-lean-spec deps <in-progress-spec>
+leanspec deps <in-progress-spec>
 
 # Look for "Required By" items
 ```
@@ -350,28 +350,28 @@ lean-spec deps <in-progress-spec>
 
 ```bash
 # Phase 2 depends on Phase 1
-lean-spec link phase-2 --depends-on phase-1
+leanspec link phase-2 --depends-on phase-1
 
 # Phase 3 depends on Phase 2
-lean-spec link phase-3 --depends-on phase-2
+leanspec link phase-3 --depends-on phase-2
 ```
 
 **Parallel Work with Coordination:**
 
 ```bash
 # Link all related features
-lean-spec link feature-a --related feature-b,feature-c
-lean-spec link feature-b --related feature-c
+leanspec link feature-a --related feature-b,feature-c
+leanspec link feature-b --related feature-c
 ```
 
 **Integration Point:**
 
 ```bash
 # Tests blocked until feature done
-lean-spec link tests --depends-on core-feature
+leanspec link tests --depends-on core-feature
 
 # Docs related but not blocked
-lean-spec link docs --related core-feature
+leanspec link docs --related core-feature
 ```
 
 ### Managing Changes
@@ -380,7 +380,7 @@ lean-spec link docs --related core-feature
 
 ```bash
 # Add dependency
-lean-spec link my-spec --depends-on prerequisite-spec
+leanspec link my-spec --depends-on prerequisite-spec
 ```
 
 **Removing Dependencies:**
@@ -389,20 +389,20 @@ When a dependency is no longer needed:
 
 ```bash
 # Remove dependency
-lean-spec unlink my-spec --depends-on old-requirement
+leanspec unlink my-spec --depends-on old-requirement
 
 # Replace with related (optional)
-lean-spec link my-spec --related old-requirement
+leanspec link my-spec --related old-requirement
 ```
 
 ## Best Practices
 
 ### Board & Stats
 
-1. **Check daily** - Start your day with `lean-spec board`
-2. **Review weekly** - Use `lean-spec stats --full` for trends
+1. **Check daily** - Start your day with `leanspec board`
+2. **Review weekly** - Use `leanspec stats --full` for trends
 3. **Limit WIP** - Keep in-progress specs under control
-4. **Update regularly** - Keep status current with `lean-spec update`
+4. **Update regularly** - Keep status current with `leanspec update`
 5. **Use priorities** - Focus on high-priority work first
 
 ### Dependencies
@@ -411,7 +411,7 @@ lean-spec link my-spec --related old-requirement
 2. **Reserve `depends_on`** - Only for true blockers
 3. **Check before starting** - Ensure dependencies are met
 4. **Avoid circular deps** - Keep dependency chains simple
-5. **Use CLI commands** - `lean-spec link`/`unlink`, not manual edits
+5. **Use CLI commands** - `leanspec link`/`unlink`, not manual edits
 
 ## Next Steps
 

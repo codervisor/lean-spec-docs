@@ -80,15 +80,15 @@ specs/NNN-feature-name/
 
 **使用：**
 ```bash
-lean-spec init --template detailed
+leanspec init --template detailed
 ```
 
 ## 选择模板
 
-运行 `lean-spec init` 并选择"选择模板"：
+运行 `leanspec init` 并选择"选择模板"：
 
 ```bash
-lean-spec init
+leanspec init
 ```
 
 ```
@@ -145,7 +145,7 @@ created: {date}
 
 或使用 CLI：
 ```bash
-lean-spec templates add my-template my-template.md
+leanspec templates add my-template my-template.md
 ```
 
 ### 目录模板（多文件）
@@ -176,12 +176,12 @@ touch .lean-spec/templates/api-spec/SCHEMAS.md
 
 或使用 CLI：
 ```bash
-lean-spec templates add api api-spec
+leanspec templates add api api-spec
 ```
 
 4. 使用模板：
 ```bash
-lean-spec create my-api --template=api
+leanspec create my-api --template=api
 # 创建：specs/NNN-my-api/
 #   ├── README.md
 #   ├── ENDPOINTS.md

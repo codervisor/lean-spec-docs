@@ -13,7 +13,7 @@ LeanSpec specs store a small set of system-managed fields in frontmatter so huma
 4. **complete** — implementation finished and validated.
 5. **archived** — historical reference only.
 
-Update status the moment implementation starts or stops; status tracks the work, not the spec writing process. Use `lean-spec update <spec> --status <value>` so every tool (and AI agent) sees the same state.
+Update status the moment implementation starts or stops; status tracks the work, not the spec writing process. Use `leanspec update <spec> --status <value>` so every tool (and AI agent) sees the same state.
 
 ## Relationships
 LeanSpec distinguishes between directional blockers and soft references:
@@ -23,7 +23,7 @@ LeanSpec distinguishes between directional blockers and soft references:
   depends_on:
     - 082
   ```
-  Appears as **→** in `lean-spec deps` and automatically adds a "Required By" entry on the dependency.
+  Appears as **→** in `leanspec deps` and automatically adds a "Required By" entry on the dependency.
 - **`related`** — Informational link for parallel or adjacent work.
   ```yaml
   related:
@@ -62,4 +62,4 @@ created: '2025-11-16'
 - **AI stays aligned** — Agents decide whether to edit a spec or start implementation based on `status`, `priority`, and dependencies.
 - **Context sharing improves** — Tags, relationships, and status transitions tell newcomers where to plug in without another meeting.
 
-Treat the frontmatter like code: update it as soon as reality changes and validate with `lean-spec validate` before merging.
+Treat the frontmatter like code: update it as soon as reality changes and validate with `leanspec validate` before merging.

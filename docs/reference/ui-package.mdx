@@ -130,7 +130,7 @@ The package uses these environment variables internally:
 
 ```mermaid
 graph TD
-    CLI[lean-spec ui] -->|Delegates| NPX[npx @leanspec/ui]
+    CLI[leanspec ui] -->|Delegates| NPX[npx @leanspec/ui]
     NPX -->|Runs| Next[Next.js Server]
     Next -->|Reads| Specs[specs/ directory]
     Browser[Web Browser] -->|HTTP :3000| Next
@@ -283,8 +283,8 @@ If you're contributing to LeanSpec, you can work with the UI package locally:
 
 ```bash
 # Clone the LeanSpec monorepo
-git clone https://github.com/codervisor/lean-spec.git
-cd lean-spec
+git clone https://github.com/codervisor/leanspec.git
+cd leanspec
 
 # Install dependencies
 pnpm install
@@ -393,7 +393,7 @@ npx @leanspec/ui 2>&1 | tee ui-error.log
 
 ## Comparison with CLI
 
-| Feature | `@leanspec/ui` | `lean-spec ui` (CLI) |
+| Feature | `@leanspec/ui` | `leanspec ui` (CLI) |
 |---------|----------------|---------------------|
 | Installation | No install needed (npx) | Requires CLI install |
 | Spec creation | No | Yes |
@@ -407,7 +407,7 @@ npx @leanspec/ui 2>&1 | tee ui-error.log
 **When to use each:**
 
 - **Use `@leanspec/ui`** for quick viewing without installing anything
-- **Use `lean-spec ui`** if you already have the CLI and want consistent commands
+- **Use `leanspec ui`** if you already have the CLI and want consistent commands
 
 Both launch the same web interface - the difference is how you start it.
 
@@ -437,18 +437,18 @@ The `@leanspec/ui` package follows semantic versioning:
 - **Minor**: New features, non-breaking changes
 - **Patch**: Bug fixes, performance improvements
 
-Check the [CHANGELOG](https://github.com/codervisor/lean-spec/blob/main/CHANGELOG.md) for version details.
+Check the [CHANGELOG](https://github.com/codervisor/leanspec/blob/main/CHANGELOG.md) for version details.
 
 ## Package Information
 
 - **npm**: https://www.npmjs.com/package/@leanspec/ui
-- **Repository**: https://github.com/codervisor/lean-spec
-- **Bug Reports**: https://github.com/codervisor/lean-spec/issues
+- **Repository**: https://github.com/codervisor/leanspec
+- **Bug Reports**: https://github.com/codervisor/leanspec/issues
 - **License**: MIT
 
 ## Related Documentation
 
 - [Visual Mode Guide](/docs/guide/visual-mode) - Comprehensive usage guide
-- [CLI Reference](/docs/reference/cli#lean-spec-ui) - `lean-spec ui` command
+- [CLI Reference](/docs/reference/cli#leanspec-ui) - `leanspec ui` command
 - [Getting Started](/docs/guide/getting-started) - Set up LeanSpec
 - [Configuration](/docs/reference/config) - Configure LeanSpec settings

@@ -16,12 +16,12 @@ Available for all commands:
 
 ## Commands
 
-### `lean-spec init`
+### `leanspec init`
 
 Initialize LeanSpec in your project.
 
 ```bash
-lean-spec init [options]
+leanspec init [options]
 ```
 
 **Interactive prompts (new project):**
@@ -52,19 +52,19 @@ When LeanSpec is already initialized, you'll be asked how to proceed:
 
 ```bash
 # Interactive initialization
-lean-spec init
+leanspec init
 
 # Quick start with defaults
-lean-spec init -y
+leanspec init -y
 
 # Force re-init (resets config, keeps specs)
-lean-spec init -f
+leanspec init -f
 
 # Use detailed template
-lean-spec init --template detailed
+leanspec init --template detailed
 
 # Create symlinks for all AI tools
-lean-spec init --agent-tools all
+leanspec init --agent-tools all
 ```
 
 **Re-initialization behavior:**
@@ -74,12 +74,12 @@ lean-spec init --agent-tools all
 
 ---
 
-### `lean-spec create`
+### `leanspec create`
 
 Create a new spec.
 
 ```bash
-lean-spec create <name> [options]
+leanspec create <name> [options]
 ```
 
 **Arguments:**
@@ -99,13 +99,13 @@ lean-spec create <name> [options]
 
 ```bash
 # Basic spec
-lean-spec create user-authentication
+leanspec create user-authentication
 
 # Spec with metadata
-lean-spec create user-auth --status=planned --priority=high --tags=security,api
+leanspec create user-auth --status=planned --priority=high --tags=security,api
 
 # Spec with custom fields
-lean-spec create user-auth --field epic=PROJ-123 --field sprint=42
+leanspec create user-auth --field epic=PROJ-123 --field sprint=42
 ```
 
 **Output:**
@@ -124,12 +124,12 @@ lean-spec create user-auth --field epic=PROJ-123 --field sprint=42
 
 ---
 
-### `lean-spec list`
+### `leanspec list`
 
 List all specs with optional filtering.
 
 ```bash
-lean-spec list [options]
+leanspec list [options]
 ```
 
 **Options:**
@@ -147,30 +147,30 @@ lean-spec list [options]
 
 ```bash
 # List all specs
-lean-spec list
+leanspec list
 
 # Filter by status
-lean-spec list --status=in-progress
-lean-spec list --status=planned
+leanspec list --status=in-progress
+leanspec list --status=planned
 
 # Filter by priority
-lean-spec list --priority=high
+leanspec list --priority=high
 
 # Filter by tag
-lean-spec list --tag api
+leanspec list --tag api
 
 # Filter by multiple tags
-lean-spec list --tag api --tag backend
+leanspec list --tag api --tag backend
 
 # Combine filters
-lean-spec list --status planned --priority high --tag api
+leanspec list --status planned --priority high --tag api
 
 # Filter by custom field
-lean-spec list --field epic=PROJ-123
+leanspec list --field epic=PROJ-123
 
 # JSON output for programmatic use
-lean-spec list --json
-lean-spec list --status planned --json
+leanspec list --json
+leanspec list --status planned --json
 ```
 
 **Output:**
@@ -194,12 +194,12 @@ lean-spec list --status planned --json
 
 ---
 
-### `lean-spec update`
+### `leanspec update`
 
 Update spec metadata.
 
 ```bash
-lean-spec update <spec> [options]
+leanspec update <spec> [options]
 ```
 
 **Arguments:**
@@ -219,19 +219,19 @@ lean-spec update <spec> [options]
 
 ```bash
 # Update status (using spec number)
-lean-spec update 1 --status=in-progress
+leanspec update 1 --status=in-progress
 
 # Update priority (using spec name)
-lean-spec update user-auth --priority=critical
+leanspec update user-auth --priority=critical
 
 # Update tags
-lean-spec update 001-user-auth --tags=security,api,mvp
+leanspec update 001-user-auth --tags=security,api,mvp
 
 # Update custom fields
-lean-spec update 1 --field epic=PROJ-123
+leanspec update 1 --field epic=PROJ-123
 
 # Update multiple fields
-lean-spec update 1 --status=complete --priority=high
+leanspec update 1 --status=complete --priority=high
 ```
 
 **Output:**
@@ -247,12 +247,12 @@ lean-spec update 1 --status=complete --priority=high
 
 ---
 
-### `lean-spec search`
+### `leanspec search`
 
 Full-text search across all specs.
 
 ```bash
-lean-spec search <query> [options]
+leanspec search <query> [options]
 ```
 
 **Arguments:**
@@ -270,15 +270,15 @@ lean-spec search <query> [options]
 
 ```bash
 # Basic search
-lean-spec search "authentication"
+leanspec search "authentication"
 
 # Search with filters
-lean-spec search "JWT token" --status=in-progress
-lean-spec search "API" --tag=security
-lean-spec search "password" --field epic=PROJ-123
+leanspec search "JWT token" --status=in-progress
+leanspec search "API" --tag=security
+leanspec search "password" --field epic=PROJ-123
 
 # JSON output for programmatic use
-lean-spec search "authentication" --json
+leanspec search "authentication" --json
 ```
 
 **Output:**
@@ -302,12 +302,12 @@ Found 2 specs matching "authentication":
 
 ---
 
-### `lean-spec archive`
+### `leanspec archive`
 
 Archive completed specs.
 
 ```bash
-lean-spec archive <spec>
+leanspec archive <spec>
 ```
 
 **Arguments:**
@@ -320,10 +320,10 @@ lean-spec archive <spec>
 
 ```bash
 # Archive by spec number
-lean-spec archive 1
+leanspec archive 1
 
 # Archive by name
-lean-spec archive user-auth
+leanspec archive user-auth
 ```
 
 **Output:**
@@ -336,7 +336,7 @@ lean-spec archive user-auth
 - Moves spec from `specs/` to `specs/archived/`
 - Preserves directory structure
 - Keeps all metadata
-- Spec no longer appears in `lean-spec list` by default
+- Spec no longer appears in `leanspec list` by default
 
 **Best Practice:**
 - Update status to `complete` before archiving
@@ -345,12 +345,12 @@ lean-spec archive user-auth
 
 ---
 
-### `lean-spec view`
+### `leanspec view`
 
 View spec content.
 
 ```bash
-lean-spec view <spec> [options]
+leanspec view <spec> [options]
 ```
 
 **Arguments:**
@@ -368,13 +368,13 @@ lean-spec view <spec> [options]
 
 ```bash
 # View formatted spec
-lean-spec view 001-user-authentication
+leanspec view 001-user-authentication
 
 # Get raw markdown (for scripting)
-lean-spec view 001-user-auth --raw | grep "TODO"
+leanspec view 001-user-auth --raw | grep "TODO"
 
 # Get structured JSON
-lean-spec view 001-user-auth --json | jq '.frontmatter.status'
+leanspec view 001-user-auth --json | jq '.frontmatter.status'
 ```
 
 **Default Output (formatted):**
@@ -433,12 +433,12 @@ tags:
 
 ---
 
-### `lean-spec open`
+### `leanspec open`
 
 Open spec in editor.
 
 ```bash
-lean-spec open <spec> [options]
+leanspec open <spec> [options]
 ```
 
 **Arguments:**
@@ -454,11 +454,11 @@ lean-spec open <spec> [options]
 
 ```bash
 # Open in default editor
-lean-spec open 001-user-authentication
+leanspec open 001-user-authentication
 
 # Open in specific editor
-lean-spec open 001-user-auth --editor=code
-lean-spec open 001-user-auth --editor=vim
+leanspec open 001-user-auth --editor=code
+leanspec open 001-user-auth --editor=vim
 ```
 
 **Editor Selection:**
@@ -474,23 +474,23 @@ lean-spec open 001-user-auth --editor=vim
 
 ---
 
-### `lean-spec templates`
+### `leanspec templates`
 
 Manage spec templates.
 
 ```bash
-lean-spec templates [command]
+leanspec templates [command]
 ```
 
 **Subcommands:**
 
-#### `lean-spec templates` or `lean-spec templates list`
+#### `leanspec templates` or `leanspec templates list`
 
 List available templates.
 
 ```bash
-lean-spec templates
-lean-spec templates list
+leanspec templates
+leanspec templates list
 ```
 
 **Output:**
@@ -508,48 +508,48 @@ Available files:
 Available directories (multi-file templates):
   detailed/ (4 files: README.md, DESIGN.md, PLAN.md, TEST.md)
 
-Use templates with: lean-spec create <name> --template=<template-name>
+Use templates with: leanspec create <name> --template=<template-name>
 ```
 
-#### `lean-spec templates show <name>`
+#### `leanspec templates show <name>`
 
 Show template content.
 
 ```bash
-lean-spec templates show default
-lean-spec templates show detailed
+leanspec templates show default
+leanspec templates show detailed
 ```
 
 For directory-based templates, shows all files in the template.
 
-#### `lean-spec templates add <name> <file>`
+#### `leanspec templates add <name> <file>`
 
 Register a template.
 
 ```bash
 # Single-file template
-lean-spec templates add api api-spec.md
+leanspec templates add api api-spec.md
 
 # Directory-based multi-file template
-lean-spec templates add enterprise enterprise/
+leanspec templates add enterprise enterprise/
 ```
 
 For directory templates, the directory must contain a `README.md` file as the main template.
 
-#### `lean-spec templates remove <name>`
+#### `leanspec templates remove <name>`
 
 Unregister a template (does not delete the file).
 
 ```bash
-lean-spec templates remove api
+leanspec templates remove api
 ```
 
-#### `lean-spec templates copy <source> <target>`
+#### `leanspec templates copy <source> <target>`
 
 Copy a template to create a new one.
 
 ```bash
-lean-spec templates copy default api-spec
+leanspec templates copy default api-spec
 ```
 
 **Template Types:**
@@ -565,12 +565,12 @@ lean-spec templates copy default api-spec
 
 ---
 
-### `lean-spec stats`
+### `leanspec stats`
 
 Show statistics about specs.
 
 ```bash
-lean-spec stats [options]
+leanspec stats [options]
 ```
 
 **Options:**
@@ -604,12 +604,12 @@ By Tag:
 
 ---
 
-### `lean-spec board`
+### `leanspec board`
 
 View specs organized by status (Kanban-style).
 
 ```bash
-lean-spec board [options]
+leanspec board [options]
 ```
 
 **Options:**
@@ -637,12 +637,12 @@ lean-spec board [options]
 
 ---
 
-### `lean-spec tokens`
+### `leanspec tokens`
 
 Count tokens in specifications for LLM context management.
 
 ```bash
-lean-spec tokens [spec] [options]
+leanspec tokens [spec] [options]
 ```
 
 **Arguments:**
@@ -663,21 +663,21 @@ lean-spec tokens [spec] [options]
 
 ```bash
 # Count tokens in a specific spec
-lean-spec tokens 045
-lean-spec tokens unified-dashboard
+leanspec tokens 045
+leanspec tokens unified-dashboard
 
 # Show detailed breakdown
-lean-spec tokens 045 --detailed
+leanspec tokens 045 --detailed
 
 # Include sub-spec files
-lean-spec tokens 045 --include-sub-specs
+leanspec tokens 045 --include-sub-specs
 
 # Show all specs sorted by token count
-lean-spec tokens
-lean-spec tokens --all
+leanspec tokens
+leanspec tokens --all
 
 # JSON output for programmatic use
-lean-spec tokens 045 --json
+leanspec tokens 045 --json
 ```
 
 **Output:**
@@ -721,12 +721,12 @@ Content Breakdown:
 
 ---
 
-### `lean-spec deps`
+### `leanspec deps`
 
 Show dependency graph for a spec.
 
 ```bash
-lean-spec deps <spec> [options]
+leanspec deps <spec> [options]
 ```
 
 **Arguments:**
@@ -748,16 +748,16 @@ lean-spec deps <spec> [options]
 
 ```bash
 # Show all relationships
-lean-spec deps 085
+leanspec deps 085
 
 # Show only upstream dependencies
-lean-spec deps 085 --upstream
+leanspec deps 085 --upstream
 
 # Show impact radius
-lean-spec deps 085 --impact
+leanspec deps 085 --impact
 
 # JSON output for programmatic use
-lean-spec deps 085 --json
+leanspec deps 085 --json
 ```
 
 **Output:**
@@ -777,12 +777,12 @@ Related Specs:
 
 ---
 
-### `lean-spec validate`
+### `leanspec validate`
 
 Validate specs for quality issues using token-based thresholds.
 
 ```bash
-lean-spec validate [specs...] [options]
+leanspec validate [specs...] [options]
 ```
 
 **Arguments:**
@@ -799,23 +799,23 @@ lean-spec validate [specs...] [options]
 
 ```bash
 # Validate all specs
-lean-spec validate
+leanspec validate
 
 # Validate specific specs
-lean-spec validate 045 unified-dashboard
+leanspec validate 045 unified-dashboard
 
 # Show all specs including passing
-lean-spec validate --verbose
+leanspec validate --verbose
 
 # Only show errors (suppress warnings)
-lean-spec validate --quiet
+leanspec validate --quiet
 
 # JSON output for CI/CD
-lean-spec validate --format json
+leanspec validate --format json
 
 # Check specific validation rule
-lean-spec validate --rule complexity
-lean-spec validate --rule frontmatter
+leanspec validate --rule complexity
+leanspec validate --rule frontmatter
 ```
 
 **Output:**
@@ -881,12 +881,12 @@ Summary:
 
 ---
 
-### `lean-spec files`
+### `leanspec files`
 
 List files in a spec directory.
 
 ```bash
-lean-spec files <spec> [options]
+leanspec files <spec> [options]
 ```
 
 **Arguments:**
@@ -904,13 +904,13 @@ lean-spec files <spec> [options]
 
 ```bash
 # List all files
-lean-spec files 045
+leanspec files 045
 
 # Filter by type
-lean-spec files 045 --type docs
+leanspec files 045 --type docs
 
 # JSON output
-lean-spec files 045 --json
+leanspec files 045 --json
 ```
 
 **Output:**
@@ -932,12 +932,12 @@ Total: 4 files, 65.8 KB
 
 ---
 
-### `lean-spec check`
+### `leanspec check`
 
 Check for sequence conflicts in spec numbering.
 
 ```bash
-lean-spec check [options]
+leanspec check [options]
 ```
 
 **Options:**
@@ -948,10 +948,10 @@ lean-spec check [options]
 
 ```bash
 # Check for conflicts
-lean-spec check
+leanspec check
 
 # JSON output for CI/CD
-lean-spec check --json
+leanspec check --json
 ```
 
 **Output (no conflicts):**
@@ -980,12 +980,12 @@ Or rename folders manually to resolve.
 
 ---
 
-### `lean-spec backfill`
+### `leanspec backfill`
 
 Backfill timestamps from git history.
 
 ```bash
-lean-spec backfill [specs...] [options]
+leanspec backfill [specs...] [options]
 ```
 
 **Arguments:**
@@ -1003,16 +1003,16 @@ lean-spec backfill [specs...] [options]
 
 ```bash
 # Backfill all specs (dry run)
-lean-spec backfill --dry-run
+leanspec backfill --dry-run
 
 # Backfill specific specs
-lean-spec backfill 045 unified-dashboard
+leanspec backfill 045 unified-dashboard
 
 # Backfill with all metadata
-lean-spec backfill --all
+leanspec backfill --all
 
 # JSON output
-lean-spec backfill --json
+leanspec backfill --json
 ```
 
 **Output:**
@@ -1039,12 +1039,12 @@ Summary:
 
 ---
 
-### `lean-spec timeline`
+### `leanspec timeline`
 
 Show creation/completion timeline over time.
 
 ```bash
-lean-spec timeline [options]
+leanspec timeline [options]
 ```
 
 **Options:**
@@ -1057,16 +1057,16 @@ lean-spec timeline [options]
 
 ```bash
 # Show last 30 days
-lean-spec timeline
+leanspec timeline
 
 # Show last 90 days
-lean-spec timeline --days 90
+leanspec timeline --days 90
 
 # Group by tag
-lean-spec timeline --by-tag
+leanspec timeline --by-tag
 
 # JSON output
-lean-spec timeline --json
+leanspec timeline --json
 ```
 
 **Output:**
@@ -1090,12 +1090,12 @@ Date          Created  Completed
 
 ---
 
-### `lean-spec gantt`
+### `leanspec gantt`
 
 Show timeline with dependencies (Gantt chart style).
 
 ```bash
-lean-spec gantt [options]
+leanspec gantt [options]
 ```
 
 **Options:**
@@ -1108,13 +1108,13 @@ lean-spec gantt [options]
 
 ```bash
 # Show next 4 weeks
-lean-spec gantt
+leanspec gantt
 
 # Show next 8 weeks with completed specs
-lean-spec gantt --weeks 8 --show-complete
+leanspec gantt --weeks 8 --show-complete
 
 # JSON output
-lean-spec gantt --json
+leanspec gantt --json
 ```
 
 **Output:**
@@ -1139,12 +1139,12 @@ Legend:
 
 ---
 
-### `lean-spec ui`
+### `leanspec ui`
 
 Start a local web UI for visual spec management.
 
 ```bash
-lean-spec ui [options]
+leanspec ui [options]
 ```
 
 **Options:**
@@ -1158,16 +1158,16 @@ lean-spec ui [options]
 
 ```bash
 # Auto-detect specs, open on port 3000
-lean-spec ui
+leanspec ui
 
 # Custom directory and port
-lean-spec ui --specs ./docs/specs --port 3100
+leanspec ui --specs ./docs/specs --port 3100
 
 # Don't open browser automatically
-lean-spec ui --no-open
+leanspec ui --no-open
 
 # See what command would run
-lean-spec ui --dry-run
+leanspec ui --dry-run
 ```
 
 **Features:**
@@ -1205,7 +1205,7 @@ By default, the command opens your default browser. Use `--no-open` to prevent t
 If port 3000 is already in use:
 ```bash
 # Use a different port
-lean-spec ui --port 3100
+leanspec ui --port 3100
 
 # Or stop the process using port 3000
 # macOS/Linux:

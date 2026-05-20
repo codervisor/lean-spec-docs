@@ -80,15 +80,15 @@ specs/NNN-feature-name/
 
 **Usage:**
 ```bash
-lean-spec init --template detailed
+leanspec init --template detailed
 ```
 
 ## Choosing a Template
 
-Run `lean-spec init` and choose "Choose a template":
+Run `leanspec init` and choose "Choose a template":
 
 ```bash
-lean-spec init
+leanspec init
 ```
 
 ```
@@ -145,7 +145,7 @@ created: {date}
 
 Or use CLI:
 ```bash
-lean-spec templates add my-template my-template.md
+leanspec templates add my-template my-template.md
 ```
 
 ### Directory-Based Templates (Multi-File)
@@ -176,12 +176,12 @@ touch .lean-spec/templates/api-spec/SCHEMAS.md
 
 Or use CLI:
 ```bash
-lean-spec templates add api api-spec
+leanspec templates add api api-spec
 ```
 
 4. Use the template:
 ```bash
-lean-spec create my-api --template=api
+leanspec create my-api --template=api
 # Creates: specs/NNN-my-api/
 #   ├── README.md
 #   ├── ENDPOINTS.md
